@@ -14,11 +14,12 @@ import Dashboard from "./pages/Dashboard";
 import MyTasks from "./pages/MyTasks";
 import CompletedTasks from "./pages/CompletedTasks";
 import Calendar from "./pages/Calendar";
-import Reports from './pages/Reports';
-import Settings from './pages/Settings';
-import Profile from './pages/Profile';
-import ForgotPassword from './auth/ForgotPassword';
-import ResetPassword from './auth/ResetPassword';
+import Reports from "./pages/Reports";
+import Settings from "./pages/Settings";
+import Profile from "./pages/Profile";
+import ForgotPassword from "./auth/ForgotPassword";
+import ResetPassword from "./auth/ResetPassword";
+import Countdowns from "./pages/Countdowns";
 
 // Protect pages that require authentication
 function ProtectedRoute({ children }) {
@@ -149,8 +150,10 @@ function AppRoutes() {
         }
       />
 
+      <Route path="/countdowns" element={<Countdowns />} />
+
       <Route path="/forgot-password" element={<ForgotPassword />} />
-<Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>

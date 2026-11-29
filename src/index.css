@@ -3274,3 +3274,406 @@ ul {
   accent-color: #174b35;
   cursor: pointer;
 }
+
+
+/* =================================
+   DAYMARK - COUNTDOWNS PAGE
+================================= */
+
+.countdowns-page {
+  width: 100%;
+  padding: 8px 16px 25px;
+}
+
+.countdowns-header {
+  margin-bottom: 30px;
+}
+
+.countdowns-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.countdowns-header h2 {
+  color: var(--text-primary);
+  font-size: 27px;
+  font-weight: 750;
+  margin-bottom: 7px;
+}
+
+.countdowns-header p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin: 0;
+}
+
+.countdowns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* MAIN CARD */
+
+.countdown-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  padding: 27px;
+  border-radius: 18px;
+  border: none;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.countdown-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.13);
+}
+
+.countdown-card::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  right: -75px;
+  top: -85px;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+/* CHRISTMAS */
+
+.countdown-card.christmas {
+  color: #ffffff;
+  background: linear-gradient(135deg, #064b35, #08734d 65%, #0b593f);
+}
+
+.countdown-card.christmas::after {
+  background: #ffffff;
+}
+
+.countdown-card.christmas .countdown-event-icon {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.countdown-card.christmas .countdown-event-label {
+  background: #c83e48;
+  color: #ffffff;
+}
+
+.countdown-card.christmas .countdown-card-decoration {
+  color: #e9c875;
+}
+
+/* NEW YEAR */
+
+.countdown-card.newyear {
+  color: #ffffff;
+  background: linear-gradient(135deg, #211b50, #403080 65%, #29225e);
+}
+
+.countdown-card.newyear::after {
+  background: #f7d77b;
+}
+
+.countdown-card.newyear .countdown-event-icon {
+  background: rgba(255, 255, 255, 0.13);
+  color: #f7d77b;
+}
+
+.countdown-card.newyear .countdown-event-label {
+  background: #d9b65c;
+  color: #30244e;
+}
+
+.countdown-card.newyear .countdown-card-decoration {
+  color: #f7d77b;
+}
+
+/* NIGERIA ELECTION */
+
+.countdown-card.election {
+  color: #124a32;
+  background: linear-gradient(135deg, #e9f6ed, #ffffff 55%, #e2f2e7);
+  border: 1px solid #c9e5d1;
+}
+
+.countdown-card.election::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    #008751 0%,
+    #008751 33.33%,
+    #ffffff 33.33%,
+    #ffffff 66.66%,
+    #008751 66.66%,
+    #008751 100%
+  );
+}
+
+.countdown-card.election::after {
+  background: #008751;
+}
+
+.countdown-card.election .countdown-event-icon {
+  background: #008751;
+  color: #ffffff;
+}
+
+.countdown-card.election .countdown-event-label {
+  background: #008751;
+  color: #ffffff;
+}
+
+.countdown-card.election .countdown-card-decoration {
+  color: #008751;
+}
+
+/* CARD CONTENT */
+
+.countdown-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-event-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.countdown-card-decoration {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 26px;
+  margin-left: auto;
+  opacity: 0.95;
+}
+
+.countdown-event-label {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+
+.countdown-event-info {
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-event-info h3 {
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+
+.countdown-card.christmas .countdown-event-info h3,
+.countdown-card.newyear .countdown-event-info h3 {
+  color: #ffffff;
+}
+
+.countdown-card.election .countdown-event-info h3 {
+  color: #075d36;
+}
+
+.countdown-event-info p {
+  font-size: 13px;
+  margin-bottom: 24px;
+  opacity: 0.75;
+}
+
+/* TIMER */
+
+.countdown-timer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-unit {
+  border-radius: 11px;
+  padding: 15px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.countdown-card.christmas .countdown-unit,
+.countdown-card.newyear .countdown-unit {
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.countdown-card.election .countdown-unit {
+  background: rgba(0, 135, 81, 0.09);
+  border: 1px solid rgba(0, 135, 81, 0.1);
+}
+
+.countdown-unit strong {
+  font-size: 27px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-card.christmas .countdown-unit strong,
+.countdown-card.newyear .countdown-unit strong {
+  color: #ffffff;
+}
+
+.countdown-card.election .countdown-unit strong {
+  color: #087345;
+}
+
+.countdown-unit span {
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+/* FOOTER */
+
+.countdown-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  margin-top: 22px;
+  padding-top: 17px;
+  position: relative;
+  z-index: 1;
+}
+
+.countdown-card.election .countdown-card-footer {
+  border-top-color: rgba(0, 135, 81, 0.18);
+}
+
+.countdown-card-footer span,
+.countdown-card-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+}
+
+.countdown-card.christmas .countdown-card-footer span,
+.countdown-card.newyear .countdown-card-footer span {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.countdown-card.election .countdown-card-footer span {
+  color: #47745b;
+}
+
+.countdown-card-footer a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.countdown-card-footer a:hover {
+  text-decoration: underline;
+}
+
+/* COMPLETED EVENT */
+
+.countdown-completed {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  padding: 20px 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* INFORMATION NOTE */
+
+.countdowns-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  background: var(--background);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 25px;
+  color: var(--text-secondary);
+}
+
+.countdowns-note i {
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.countdowns-note p {
+  font-size: 12px;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .countdowns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .countdowns-page {
+    padding: 5px 5px 20px;
+  }
+
+  .countdown-card {
+    padding: 21px 17px;
+  }
+
+  .countdown-card-decoration {
+    font-size: 22px;
+    gap: 9px;
+  }
+
+  .countdown-event-info h3 {
+    font-size: 19px;
+  }
+
+  .countdown-unit strong {
+    font-size: 23px;
+  }
+
+  .countdown-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

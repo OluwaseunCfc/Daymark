@@ -95,6 +95,15 @@ function Sidebar({ isOpen, onClose }) {
             <span>Reports</span>
           </NavLink>
 
+          <NavLink
+            to="/countdowns"
+            className={getNavLinkClass}
+            onClick={onClose}
+          >
+            <i className="bi bi-hourglass-split"></i>
+            <span>Countdowns</span>
+          </NavLink>
+
           <p className="sidebar-section-title account-section-title">
             PREFERENCES
           </p>
