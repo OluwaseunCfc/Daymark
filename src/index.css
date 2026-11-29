@@ -3677,3 +3677,215 @@ ul {
     flex-direction: column;
   }
 }
+
+
+/* =================================
+   DAYMARK INSTALL PROMPT
+================================= */
+
+.install-prompt-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 25, 18, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: installOverlayFade 0.25s ease;
+}
+
+.install-prompt-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 38px 32px 30px;
+  background: #ffffff;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  animation: installCardAppear 0.3s ease;
+}
+
+.install-prompt-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #f1f5f3;
+  color: #64746d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.install-prompt-close:hover {
+  background: #e1f7ed;
+  color: #006b46;
+}
+
+.install-prompt-icon {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  background: #003c2d;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  box-shadow: 0 10px 25px rgba(0, 60, 45, 0.2);
+}
+
+.install-prompt-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #07945f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.install-prompt-card h2 {
+  margin-bottom: 12px;
+  color: #172b24;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.install-prompt-card > p {
+  max-width: 330px;
+  margin: 0 auto 25px;
+  color: #718078;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.install-prompt-button {
+  width: 100%;
+  min-height: 50px;
+  border: none;
+  border-radius: 12px;
+  background: #07945f;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.install-prompt-button:hover {
+  background: #006b46;
+  transform: translateY(-2px);
+}
+
+.install-prompt-later {
+  margin-top: 17px;
+  padding: 8px 15px;
+  border: none;
+  background: transparent;
+  color: #77857e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.install-prompt-later:hover {
+  color: #006b46;
+}
+
+.ios-install-instructions {
+  padding: 17px;
+  border-radius: 14px;
+  background: #f5f7fb;
+  text-align: left;
+}
+
+.ios-install-instructions p {
+  margin-bottom: 14px;
+  color: #172b24;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ios-install-instructions div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 13px;
+  color: #64746d;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ios-install-instructions div:last-child {
+  margin-bottom: 0;
+}
+
+.ios-install-instructions i {
+  color: #07945f;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.ios-install-instructions strong {
+  color: #172b24;
+}
+
+@keyframes installOverlayFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes installCardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 576px) {
+  .install-prompt-overlay {
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .install-prompt-card {
+    max-width: 100%;
+    padding: 34px 24px 24px;
+    border-radius: 24px;
+    margin-bottom: 8px;
+  }
+
+  .install-prompt-icon {
+    width: 68px;
+    height: 68px;
+    font-size: 36px;
+  }
+
+  .install-prompt-card h2 {
+    font-size: 24px;
+  }
+}
