@@ -161,7 +161,16 @@ function AppRoutes() {
           }
         />
 
-        <Route path="/countdowns" element={<Countdowns />} />
+        <Route
+          path="/countdowns"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <Countdowns />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/forgot-password"

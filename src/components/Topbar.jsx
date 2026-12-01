@@ -71,6 +71,7 @@ function Topbar({ onMenuClick }) {
     '/completed': 'Completed Tasks',
     '/calendar': 'Calendar',
     '/reports': 'Reports',
+    '/countdowns': 'Countdowns',
     '/settings': 'Settings',
     '/profile': 'My Profile',
   };
