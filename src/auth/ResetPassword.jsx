@@ -8,18 +8,24 @@ function ResetPassword() {
 
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [checkingSession, setCheckingSession] = useState(true);
   const [validSession, setValidSession] = useState(false);
   const [loading, setLoading] = useState(false);
+
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
   useEffect(() => {
+    let mounted = true;
+
     async function checkRecoverySession() {
       const { data, error } = await supabase.auth.getSession();
+
+      if (!mounted) return;
 
       if (!error && data.session) {
         setValidSession(true);
@@ -29,6 +35,25 @@ function ResetPassword() {
     }
 
     checkRecoverySession();
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+
+      if (event === 'PASSWORD_RECOVERY' && session) {
+        setValidSession(true);
+      }
+
+      if (event === 'SIGNED_OUT') {
+        setValidSession(false);
+      }
+    });
+
+    return () => {
+      mounted = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   async function handleResetPassword(e) {
@@ -61,9 +86,14 @@ function ResetPassword() {
 
       setSuccess('Your password has been updated successfully.');
 
-      setTimeout(() => {
-        navigate('/dashboard', { replace: true });
-      }, 1500);
+      setPassword('');
+      setConfirmPassword('');
+
+      setTimeout(async () => {
+        await supabase.auth.signOut();
+        navigate('/login', { replace: true });
+      }, 2000);
+
     } catch {
       setError('Something went wrong. Please try again.');
     } finally {
@@ -164,11 +194,13 @@ function ResetPassword() {
                 )}
 
                 <form onSubmit={handleResetPassword}>
+
                   <div className="auth-field">
                     <label htmlFor="new-password">New password</label>
 
                     <div className="auth-input-wrapper">
                       <i className="bi bi-lock"></i>
+
                       <input
                         id="new-password"
                         type={showPassword ? 'text' : 'password'}
@@ -184,11 +216,18 @@ function ResetPassword() {
                         type="button"
                         className="auth-password-toggle"
                         onClick={() => setShowPassword(!showPassword)}
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-label={
+                          showPassword ? 'Hide password' : 'Show password'
+                        }
                       >
-                        <i className={`bi ${showPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                        <i
+                          className={`bi ${
+                            showPassword ? 'bi-eye-slash' : 'bi-eye'
+                          }`}
+                        ></i>
                       </button>
                     </div>
+
                     <small className="auth-field-hint">
                       Use at least 6 characters.
                     </small>
@@ -201,6 +240,7 @@ function ResetPassword() {
 
                     <div className="auth-input-wrapper">
                       <i className="bi bi-shield-lock"></i>
+
                       <input
                         id="confirm-new-password"
                         type={showConfirmPassword ? 'text' : 'password'}
@@ -215,10 +255,18 @@ function ResetPassword() {
                       <button
                         type="button"
                         className="auth-password-toggle"
-                        onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                        aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
+                        onClick={() =>
+                          setShowConfirmPassword(!showConfirmPassword)
+                        }
+                        aria-label={
+                          showConfirmPassword ? 'Hide password' : 'Show password'
+                        }
                       >
-                        <i className={`bi ${showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'}`}></i>
+                        <i
+                          className={`bi ${
+                            showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'
+                          }`}
+                        ></i>
                       </button>
                     </div>
                   </div>
@@ -240,6 +288,7 @@ function ResetPassword() {
                       </>
                     )}
                   </button>
+
                 </form>
               </>
             )}

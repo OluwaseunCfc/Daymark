@@ -7,6 +7,7 @@ function Sidebar({ isOpen, onClose }) {
 
   const fullName = user?.user_metadata?.full_name || "Daymark User";
   const email = user?.email || "";
+  const avatarUrl = user?.user_metadata?.avatar_url || "";
 
   const initials = fullName
     .split(" ")
@@ -137,7 +138,17 @@ function Sidebar({ isOpen, onClose }) {
         </div>
 
         <div className="sidebar-user">
-          <div className="user-avatar">{initials}</div>
+          <div className="user-avatar">
+            {avatarUrl ? (
+              <img
+                src={avatarUrl}
+                alt={fullName}
+                className="sidebar-user-avatar-image"
+              />
+            ) : (
+              initials || "DU"
+            )}
+          </div>
 
           <div className="user-info">
             <h6>{fullName}</h6>

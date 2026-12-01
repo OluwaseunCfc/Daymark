@@ -256,7 +256,7 @@ function Profile() {
 
           <span className="profile-member-badge">
             <i className="bi bi-patch-check-fill"></i>
-            Daymark Founder
+            Daymark User
           </span>
 
           <div className="profile-avatar-controls">

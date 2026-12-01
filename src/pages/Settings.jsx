@@ -9,12 +9,18 @@ function Settings() {
   const [fullName, setFullName] = useState(
     user?.user_metadata?.full_name || ''
   );
+
   const [profileLoading, setProfileLoading] = useState(false);
   const [passwordLoading, setPasswordLoading] = useState(false);
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // Password visibility states
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const [profileMessage, setProfileMessage] = useState('');
   const [profileError, setProfileError] = useState('');
@@ -26,28 +32,35 @@ function Settings() {
   async function handleProfileUpdate(e) {
     e.preventDefault();
 
+    setProfileMessage('');
+    setProfileError('');
+
     if (!fullName.trim()) {
       setProfileError('Please enter your full name.');
       return;
     }
 
     setProfileLoading(true);
-    setProfileMessage('');
-    setProfileError('');
 
-    const { error } = await supabase.auth.updateUser({
-      data: {
-        full_name: fullName.trim(),
-      },
-    });
+    try {
+      const { error } = await supabase.auth.updateUser({
+        data: {
+          full_name: fullName.trim(),
+        },
+      });
 
-    if (error) {
-      setProfileError(error.message);
-    } else {
-      setProfileMessage('Your profile has been updated successfully.');
+      if (error) {
+        setProfileError(error.message);
+      } else {
+        setProfileMessage(
+          'Your profile has been updated successfully.'
+        );
+      }
+    } catch (error) {
+      setProfileError('Something went wrong. Please try again.');
+    } finally {
+      setProfileLoading(false);
     }
-
-    setProfileLoading(false);
   }
 
   // Change account password
@@ -57,8 +70,29 @@ function Settings() {
     setPasswordMessage('');
     setPasswordError('');
 
+    if (!user?.email) {
+      setPasswordError(
+        'Unable to verify your account. Please log in again.'
+      );
+      return;
+    }
+
+    if (!currentPassword) {
+      setPasswordError('Please enter your current password.');
+      return;
+    }
+
     if (newPassword.length < 6) {
-      setPasswordError('Your new password must contain at least 6 characters.');
+      setPasswordError(
+        'Your new password must contain at least 6 characters.'
+      );
+      return;
+    }
+
+    if (newPassword === currentPassword) {
+      setPasswordError(
+        'Your new password must be different from your current password.'
+      );
       return;
     }
 
@@ -69,32 +103,48 @@ function Settings() {
 
     setPasswordLoading(true);
 
-    // Verify the current password by signing in again
-    const { error: signInError } = await supabase.auth.signInWithPassword({
-      email: user.email,
-      password: currentPassword,
-    });
+    try {
+      // Verify the current password
+      const { error: signInError } =
+        await supabase.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword,
+        });
 
-    if (signInError) {
-      setPasswordError('Your current password is incorrect.');
-      setPasswordLoading(false);
-      return;
-    }
+      if (signInError) {
+        setPasswordError('Your current password is incorrect.');
+        return;
+      }
 
-    const { error } = await supabase.auth.updateUser({
-      password: newPassword,
-    });
+      // Update account password
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
 
-    if (error) {
-      setPasswordError(error.message);
-    } else {
-      setPasswordMessage('Your password has been changed successfully.');
+      if (error) {
+        setPasswordError(error.message);
+        return;
+      }
+
+      setPasswordMessage(
+        'Your password has been changed successfully.'
+      );
+
       setCurrentPassword('');
       setNewPassword('');
       setConfirmPassword('');
-    }
 
-    setPasswordLoading(false);
+      setShowCurrentPassword(false);
+      setShowNewPassword(false);
+      setShowConfirmPassword(false);
+
+    } catch (error) {
+      setPasswordError(
+        'Something went wrong. Please try again.'
+      );
+    } finally {
+      setPasswordLoading(false);
+    }
   }
 
   return (
@@ -126,7 +176,9 @@ function Settings() {
           <form onSubmit={handleProfileUpdate}>
 
             <div className="settings-form-group">
-              <label htmlFor="settings-name">Full Name</label>
+              <label htmlFor="settings-name">
+                Full Name
+              </label>
 
               <input
                 id="settings-name"
@@ -140,7 +192,9 @@ function Settings() {
             </div>
 
             <div className="settings-form-group">
-              <label htmlFor="settings-email">Email Address</label>
+              <label htmlFor="settings-email">
+                Email Address
+              </label>
 
               <input
                 id="settings-email"
@@ -194,51 +248,119 @@ function Settings() {
 
           <form onSubmit={handlePasswordUpdate}>
 
+            {/* Current Password */}
             <div className="settings-form-group">
-              <label htmlFor="current-password">Current Password</label>
+              <label htmlFor="current-password">
+                Current Password
+              </label>
 
-              <input
-                id="current-password"
-                type="password"
-                className="form-control"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                placeholder="Enter your current password"
-                autoComplete="current-password"
-                required
-              />
+              <div className="password-input-wrapper">
+                <input
+                  id="current-password"
+                  type={showCurrentPassword ? 'text' : 'password'}
+                  className="form-control"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder="Enter your current password"
+                  autoComplete="current-password"
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() =>
+                    setShowCurrentPassword(!showCurrentPassword)
+                  }
+                  aria-label={
+                    showCurrentPassword ? 'Hide password' : 'Show password'
+                  }
+                >
+                  <i
+                    className={`bi ${
+                      showCurrentPassword ? 'bi-eye-slash' : 'bi-eye'
+                    }`}
+                  ></i>
+                </button>
+              </div>
             </div>
 
+            {/* New Password */}
             <div className="settings-form-group">
-              <label htmlFor="new-password">New Password</label>
+              <label htmlFor="new-password">
+                New Password
+              </label>
 
-              <input
-                id="new-password"
-                type="password"
-                className="form-control"
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter your new password"
-                autoComplete="new-password"
-                required
-              />
+              <div className="password-input-wrapper">
+                <input
+                  id="new-password"
+                  type={showNewPassword ? 'text' : 'password'}
+                  className="form-control"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter your new password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() =>
+                    setShowNewPassword(!showNewPassword)
+                  }
+                  aria-label={
+                    showNewPassword ? 'Hide password' : 'Show password'
+                  }
+                >
+                  <i
+                    className={`bi ${
+                      showNewPassword ? 'bi-eye-slash' : 'bi-eye'
+                    }`}
+                  ></i>
+                </button>
+              </div>
 
               <small>Use at least 6 characters.</small>
             </div>
 
+            {/* Confirm New Password */}
             <div className="settings-form-group">
-              <label htmlFor="confirm-password">Confirm New Password</label>
+              <label htmlFor="confirm-password">
+                Confirm New Password
+              </label>
 
-              <input
-                id="confirm-password"
-                type="password"
-                className="form-control"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm your new password"
-                autoComplete="new-password"
-                required
-              />
+              <div className="password-input-wrapper">
+                <input
+                  id="confirm-password"
+                  type={showConfirmPassword ? 'text' : 'password'}
+                  className="form-control"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm your new password"
+                  autoComplete="new-password"
+                  minLength={6}
+                  required
+                />
+
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={() =>
+                    setShowConfirmPassword(!showConfirmPassword)
+                  }
+                  aria-label={
+                    showConfirmPassword ? 'Hide password' : 'Show password'
+                  }
+                >
+                  <i
+                    className={`bi ${
+                      showConfirmPassword ? 'bi-eye-slash' : 'bi-eye'
+                    }`}
+                  ></i>
+                </button>
+              </div>
             </div>
 
             {passwordError && (
