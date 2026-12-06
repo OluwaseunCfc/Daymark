@@ -72,6 +72,7 @@ function Topbar({ onMenuClick }) {
     "/calendar": "Calendar",
     "/reports": "Reports",
     "/countdowns": "Countdowns",
+    "/about": "About Daymark",
     "/settings": "Settings",
     "/profile": "My Profile",
   };

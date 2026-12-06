@@ -22,6 +22,7 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import Profile from "./pages/Profile";
 import Countdowns from "./pages/Countdowns";
+import About from "./pages/About";
 
 // Protect pages that require authentication
 function ProtectedRoute({ children }) {
@@ -167,6 +168,17 @@ function AppRoutes() {
             <ProtectedRoute>
               <DashboardLayout>
                 <Countdowns />
+              </DashboardLayout>
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/about"
+          element={
+            <ProtectedRoute>
+              <DashboardLayout>
+                <About />
               </DashboardLayout>
             </ProtectedRoute>
           }

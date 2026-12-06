@@ -105,6 +105,15 @@ function Sidebar({ isOpen, onClose }) {
             <span>Countdowns</span>
           </NavLink>
 
+          <NavLink
+            to="/about"
+            className={getNavLinkClass}
+            onClick={onClose}
+          >
+            <i className="bi bi-info-circle"></i>
+            <span>About</span>
+          </NavLink>
+
           <p className="sidebar-section-title account-section-title">
             PREFERENCES
           </p>
